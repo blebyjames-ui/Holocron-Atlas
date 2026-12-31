@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Holocron Atlas — Star Wars Galaxy Archive</title>
+<style>
+:root{--bg:#080d1b;--panel:#101a2d;--panel2:#14223a;--line:#263b5d;--gold:#f0c66b;--cyan:#72d9ef;--text:#e9f0fb;--muted:#9aaec8;--purple:#b6a0ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3152 0,#080d1b 58%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:var(--text);background:#1a2b46;border:1px solid #355173;border-radius:9px;padding:9px 12px}button:hover,button.active{border-color:var(--gold);background:#283a55}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.top{padding:22px clamp(16px,4vw,48px) 16px;border-bottom:1px solid #263650;background:#080d1bcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:14px}.sigil{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px}.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:10px;font-weight:700}.brand h1{font-family:Georgia,serif;font-size:clamp(22px,3vw,32px);letter-spacing:.04em;margin:0}.subtitle{color:var(--muted);font-size:12px;margin-top:2px}.nav{display:flex;gap:7px;overflow:auto;padding-top:17px}.nav button{white-space:nowrap;font-size:13px}.nav button.active{color:var(--gold)}main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,36px) 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.hero h2{font:clamp(25px,4vw,40px) Georgia,serif;margin:3px 0}.hero p{color:var(--muted);margin:0;max-width:700px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.75fr);gap:16px}.panel{background:linear-gradient(145deg,#12203aee,#0c1527f2);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 12px 38px #0004}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}.panelhead h3{margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.controls button,.controls select{font-size:12px;padding:7px 9px}.mapwrap{position:relative;background:radial-gradient(ellipse at center,#182a46 0,#091222 68%);height:min(65vw,620px);min-height:390px;overflow:hidden;touch-action:none}.mapwrap canvas{width:100%;height:100%;display:block;cursor:grab}.mapwrap canvas:active{cursor:grabbing}.maphint{position:absolute;bottom:10px;left:12px;color:#9fb4d0;background:#07101dcc;padding:6px 9px;border-radius:7px;font-size:11px;pointer-events:none}.legend{position:absolute;top:10px;left:12px;display:flex;gap:12px;flex-wrap:wrap;background:#07101dcc;padding:7px 9px;border-radius:7px;font-size:10px;color:var(--muted);pointer-events:none}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.side{display:flex;flex-direction:column;gap:13px}.detail{padding:18px}.detail .kicker{color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.detail h2{font:28px Georgia,serif;margin:4px 0 2px}.detail .region{color:var(--cyan);font-size:12px}.detail p{color:#c0cde0;font-size:13px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.stat{padding:10px;background:#0a1425;border:1px solid #243957;border-radius:9px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}.stat b{font-size:12px}.list{display:grid;gap:7px;padding:12px}.planetrow{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:#101e34;border-color:#263d5d}.planetrow span:last-child{color:var(--muted);font-size:11px}.section{display:none}.section.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.entry{padding:15px;background:linear-gradient(145deg,#142541,#0d1729);border:1px solid var(--line);border-radius:12px}.entry h3{font:20px Georgia,serif;margin:3px 0}.entry p{color:#b8c8dd;font-size:13px;margin:7px 0}.tag{color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:.12em}.searchbar{display:flex;gap:8px;margin:14px 0}.searchbar input,.searchbar select{background:#0b1629;color:var(--text);border:1px solid #344b6a;border-radius:9px;padding:10px}.searchbar input{flex:1;min-width:120px}.timeline{border-left:2px solid #536b8c;margin:18px 0 18px 12px;padding-left:20px;display:grid;gap:16px}.event{position:relative;padding:12px;background:#101e34;border:1px solid var(--line);border-radius:10px}.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);left:-27px;top:18px;box-shadow:0 0 12px #f0c66b88}.event h3{margin:0;font:19px Georgia,serif}.event small{color:var(--gold)}.event p{margin:5px 0 0;color:#b8c8dd;font-size:13px}.mission{display:flex;gap:12px;align-items:start}.mission .num{color:var(--gold);font:24px Georgia,serif}.mission button{margin-top:7px;font-size:12px}.note{color:var(--muted);font-size:11px;padding:12px 16px;border-top:1px solid var(--line)}.footer{color:#7e93b1;text-align:center;font-size:11px;padding:25px}.empty{color:var(--muted);padding:25px;text-align:center}.mobileonly{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.mapwrap{height:68vw;min-height:340px}.hero{display:block}.hero .controls{margin-top:12px}.top{position:relative}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}
+@media(max-width:560px){.side{display:flex}.mapwrap{min-height:330px}.panelhead{align-items:flex-start;flex-direction:column}.nav{padding-bottom:2px}.brand{align-items:flex-start}.subtitle{max-width:260px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="sigil">✧</div><div><div class="eyebrow">Galactic historical archive</div><h1>HOLOCRON ATLAS</h1><div class="subtitle">A navigable archive of worlds, people, species and galactic history</div></div></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-tab="galaxy">Galaxy</button><button data-tab="planets">Planets</button><button data-tab="characters">Characters</button><button data-tab="species">Species</button><button data-tab="timeline">Timeline</button><button data-tab="missions">Missions</button><button data-tab="archive">Archive</button>
+ </nav>
+</header>
+<main>
+<section class="section active" id="galaxy">
+ <div class="hero"><div><div class="eyebrow">Interactive star chart</div><h2>The known galaxy</h2><p>Explore the major regions and visit iconic worlds. Switch between a flat galactic chart and a depth-projected view.</p></div><div class="controls"><button class="active" id="mode2">2D chart</button><button id="mode3">3D perspective</button><button id="reset">Reset view</button></div></div>
+ <div class="layout">
+  <div class="panel"><div class="panelhead"><h3 id="maptitle">Galactic chart · 2D</h3><div class="controls"><select id="region"><option>All Regions</option><option>Core Worlds</option><option>Colonies</option><option>Inner Rim</option><option>Expansion Region</option><option>Mid Rim</option><option>Outer Rim</option><option>Unknown Regions</option></select><button id="zoomout">−</button><button id="zoomin">+</button></div></div>
+   <div class="mapwrap"><canvas id="map"></canvas><div class="legend"><span><i class="dot" style="background:#f4d17d"></i>Core</span><span><i class="dot" style="background:#75d7e8"></i>Rim</span><span><i class="dot" style="background:#b8a0ff"></i>Outer / Unknown</span></div><div class="maphint">Drag to pan · Scroll or pinch to zoom · Select a star</div></div>
+   <div class="note">Schematic educational chart. Relative positions are illustrative, not a complete coordinate-accurate navigation database.</div>
+  </div>
+  <aside class="side"><div class="panel detail" id="planetDetail"></div><div class="panel"><div class="panelhead"><h3>Featured systems</h3></div><div class="list" id="featured"></div></div></aside>
+ </div>
+</section>
+<section class="section" id="planets"><div class="hero"><div><div class="eyebrow">World index</div><h2>Planetary database</h2><p>Browse important worlds and the stories connected to them.</p></div></div><div class="searchbar"><input id="planetSearch" placeholder="Search planets, regions or appearances…"><select id="planetRegion"><option value="">All regions</option><option>Core Worlds</option><option>Colonies</option><option>Inner Rim</option><option>Expansion Region</option><option>Mid Rim</option><option>Outer Rim</option><option>Unknown Regions</option></select></div><div class="cards" id="planetCards"></div></section>
+<section class="section" id="characters"><div class="hero"><div><div class="eyebrow">People of the galaxy</div><h2>Character archive</h2><p>Heroes, villains, leaders, Jedi, smugglers and survivors.</p></div></div><div class="searchbar"><input id="charSearch" placeholder="Search characters…"></div><div class="cards" id="charCards"></div></section>
+<section class="section" id="species"><div class="hero"><div><div class="eyebrow">Life across the stars</div><h2>Species index</h2><p>A small field guide to some of the galaxy's many peoples.</p></div></div><div class="searchbar"><input id="speciesSearch" placeholder="Search species…"></div><div class="cards" id="speciesCards"></div></section>
+<section class="section" id="timeline"><div class="hero"><div><div class="eyebrow">Galactic chronology</div><h2>Timeline of eras</h2><p>Move through the broad historical periods of the Star Wars saga.</p></div></div><div class="timeline" id="timelineList"></div></section>
+<section class="section" id="missions"><div class="hero"><div><div class="eyebrow">Field assignments</div><h2>Explore the archive</h2><p>Choose a research mission and follow its trail through the database.</p></div></div><div class="cards" id="missionCards"></div></section>
+<section class="section" id="archive"><div class="hero"><div><div class="eyebrow">Research terminal</div><h2>Archive & reference notes</h2><p>Use this section to understand the scope and limitations of the atlas.</p></div></div><div class="cards">
+ <article class="entry"><div class="tag">Cartography</div><h3>Reading the map</h3><p>The galaxy is commonly divided into broad regions, including the Core Worlds, Colonies, Inner Rim, Expansion Region, Mid Rim, Outer Rim and Unknown Regions. These are large-scale geographic labels, not borders between countries.</p></article>
+ <article class="entry"><div class="tag">Continuity</div><h3>Canon note</h3><p>This archive is intended as a canon-focused starting point. Some worlds appear across multiple eras and productions. Where a precise location or detail is not firmly established, this atlas avoids claiming exact coordinates.</p></article>
+ <article class="entry"><div class="tag">Primary reference</div><h3>Official galaxy map</h3><p>StarWars.com hosts a galaxy map and cartography resources connected to the Star Wars reference atlas. Use it when checking detailed map placements and system coordinates.</p><p><a style="color:var(--cyan)" href="https://www.starwars.com/star-wars-galaxy-map" target="_blank" rel="noopener">Open the official Star Wars galaxy map ↗</a></p></article>
+ <article class="entry"><div class="tag">How to use</div><h3>Navigation</h3><p>Use the top tabs to switch archives. On the map, drag to move, use the zoom buttons or trackpad/mouse wheel, and select a star to open its profile. On touchscreens, drag with one finger and pinch to zoom.</p></article>
+ </div></section>
+</main>
+<div class="footer">HOLOCRON ATLAS · An independent fan-made learning project. Star Wars is the property of its respective rights holders.</div>
+<script>
+const planets=[
+['Coruscant','Core Worlds','Ecumenopolis · Galactic capital','A planet-spanning city-world and a central seat of galactic government.','The Phantom Menace · Attack of the Clones · Revenge of the Sith · The Clone Wars · Andor','Republic politics, Jedi Temple, Imperial rule'],
+['Alderaan','Core Worlds','Temperate terrestrial world','A peaceful world associated with diplomacy, culture and the Organas.','Revenge of the Sith · A New Hope · Obi-Wan Kenobi','Leia Organa, Bail Organa'],
+['Corellia','Core Worlds','Industrial world','A major shipbuilding world known for producing notable pilots and vessels.','Solo · The Bad Batch','Han Solo, shipyards'],
+['Naboo','Mid Rim','Lush, varied world','A beautiful world of lakes, plains and cities, home to the Gungans and Naboo people.','The Phantom Menace · Attack of the Clones · The Clone Wars','Padmé Amidala, Gungans'],
+['Kashyyyk','Mid Rim','Forest world','The Wookiee homeworld, covered by immense forests and layered ecosystems.','Revenge of the Sith · The Clone Wars · Solo','Wookiees, Chewbacca'],
+['Jedha','Mid Rim','Desert moon','A sacred destination for pilgrims and followers of the Force.','Rogue One · Jedi: Fallen Order','Kyber crystals, faith traditions'],
+['Tatooine','Outer Rim','Desert world','A harsh twin-sunned world with settlements, moisture farms and criminal networks.','The Phantom Menace · A New Hope · Return of the Jedi · The Mandalorian','Anakin Skywalker, Luke Skywalker, Tusken Raiders'],
+['Hoth','Outer Rim','Ice planet','A remote frozen world used as the Rebel Alliance’s Echo Base.','The Empire Strikes Back','Battle of Hoth'],
+['Dagobah','Outer Rim','Swamp world','A remote, living world where Yoda retreats during the Imperial era.','The Empire Strikes Back · Return of the Jedi','Yoda, Luke Skywalker'],
+['Endor','Outer Rim','Forest moon','A forest moon inhabited by Ewoks and the site of a decisive Rebel victory.','Return of the Jedi','Ewoks, Battle of Endor'],
+['Mustafar','Outer Rim','Volcanic world','A volcanic world with rivers of lava and a major Separatist facility.','Revenge of the Sith · Rogue One · Obi-Wan Kenobi','Anakin and Obi-Wan duel'],
+['Geonosis','Outer Rim','Rocky desert world','Homeworld of the Geonosians and site of major Separatist activity.','Attack of the Clones · The Clone Wars · Rebels','Clone Wars beginnings'],
+['Kamino','Outer Rim','Ocean world','A storm-lashed world whose cloners created the Republic’s clone army.','Attack of the Clones · The Clone Wars','Clone army, Tipoca City'],
+['Mandalore','Outer Rim','Arid world','The historic homeworld of Mandalorian culture, shaped by conflict and tradition.','The Clone Wars · Rebels · The Mandalorian','Mandalorian history'],
+['Lothal','Outer Rim','Agricultural world','A frontier world that becomes important to the early rebellion.','Rebels · Ahsoka','Ezra Bridger, Ghost crew'],
+['Scarif','Outer Rim','Tropical world','A remote Imperial security installation holding vital military archives.','Rogue One','Stolen Death Star plans'],
+['Bespin','Outer Rim','Gas giant','A gas giant whose floating Cloud City becomes a key location in the Galactic Civil War.','The Empire Strikes Back','Cloud City, Lando Calrissian'],
+['Dathomir','Outer Rim','Forest world','A mysterious world associated with the Nightsisters and ancient traditions.','The Clone Wars · Jedi: Fallen Order · Ahsoka','Nightsisters, Maul'],
+['Mon Cala','Outer Rim','Ocean world','An aquatic world shared by Mon Calamari and Quarren populations.','The Clone Wars · Return of the Jedi · The Bad Batch','Mon Calamari cruisers'],
+['Ryloth','Outer Rim','Tidally locked world','The Twi’lek homeworld, with harsh conditions and a long history of occupation.','The Clone Wars · Rebels · The Bad Batch','Twi’leks, Cham Syndulla'],
+['Jakku','Outer Rim','Desert world','A remote desert world marked by the wreckage of the Galactic Civil War.','The Force Awakens','Rey, Battle of Jakku'],
+['Ahch-To','Unknown Regions','Ocean world','A remote island world connected to the origins of the Jedi Order.','The Last Jedi','Luke Skywalker, ancient Jedi texts'],
+['Exegol','Unknown Regions','Storm-wrapped world','A hidden Sith world tied to the Final Order and the Sith Eternal.','The Rise of Skywalker','Sith Eternal'],
+['Ilum','Unknown Regions','Ice world','A sacred world where Jedi younglings traditionally sought kyber crystals.','The Clone Wars · Jedi: Fallen Order','Jedi trials, kyber crystals']
+];
+const coords={
+'Coruscant':[0,0,0],'Alderaan':[-.09,.08,.02],'Corellia':[.13,.12,-.02],'Naboo':[.19,-.18,.03],'Kashyyyk':[.31,.08,.06],'Jedha':[.34,-.05,-.04],'Tatooine':[.58,-.12,.02],'Hoth':[.43,.3,-.04],'Dagobah':[.36,.2,.06],'Endor':[.46,.16,-.02],'Mustafar':[.27,-.27,.03],'Geonosis':[.49,-.2,-.06],'Kamino':[.61,.05,.1],'Mandalore':[.23,.27,-.02],'Lothal':[.55,.12,.04],'Scarif':[.62,-.23,-.03],'Bespin':[.41,.02,.1],'Dathomir':[.64,.24,-.07],'Mon Cala':[.3,-.34,.05],'Ryloth':[.51,-.31,.02],'Jakku':[.78,.03,-.02],'Ahch-To':[.9,.28,.12],'Exegol':[.91,-.24,-.12],'Ilum':[.76,.34,.02]};
+const chars=[
+['Anakin Skywalker','Jedi / Sith','A gifted Force-sensitive who becomes one of the most consequential figures in galactic history.','Tatooine · Coruscant · Mustafar'],
+['Luke Skywalker','Jedi','A farm boy who becomes a pivotal figure in the Rebel Alliance and the Jedi legacy.','Tatooine · Dagobah · Ahch-To'],
+['Leia Organa','Rebel leader / Senator','A leader in the fight against the Empire and later the Resistance.','Alderaan · Yavin 4 · Hoth'],
+['Obi-Wan Kenobi','Jedi Master','A Jedi mentor whose life spans the Republic, Empire and early rebellion.','Stewjon · Coruscant · Tatooine'],
+['Yoda','Jedi Grand Master','An ancient Jedi Master and teacher during the final decades of the Republic.','Coruscant · Dagobah'],
+['Ahsoka Tano','Jedi / Independent','A former Jedi Padawan who forges her own path through the galaxy.','Coruscant · Lothal · Seatos'],
+['Padmé Amidala','Queen / Senator','A former Queen of Naboo and influential Galactic Senator.','Naboo · Coruscant'],
+['Palpatine','Sith Lord / Emperor','A Sith who engineers the fall of the Republic and establishes the Empire.','Naboo · Coruscant · Exegol'],
+['Han Solo','Smuggler / Rebel','A Corellian pilot whose journeys bring him into the heart of the Rebellion.','Corellia · Tatooine · Bespin'],
+['Maul','Sith / Crime lord','A former Sith apprentice whose pursuit of power continues long after the Clone Wars.','Dathomir · Mandalore'],
+['Rey','Jedi','A scavenger from Jakku who becomes central to the Resistance and Jedi future.','Jakku · Ahch-To · Exegol'],
+['Din Djarin','Mandalorian','A Mandalorian bounty hunter whose travels reshape his understanding of his people.','Nevarro · Mandalore'],
+['Grogu','Force-sensitive','A young member of Yoda’s species, protected by Din Djarin.','Coruscant · Arvala-7'],
+['Cassian Andor','Rebel intelligence','An intelligence operative whose choices help make the Rebellion possible.','Ferrix · Aldhani · Yavin 4'],
+['Ezra Bridger','Jedi','A Force-sensitive from Lothal who joins the Ghost crew and the rebellion.','Lothal · Peridea']
+];
+const species=[
+['Human','Humanoid','One of the galaxy’s most widespread and culturally varied species.','Corellians, Nabooans, Alderaanians'],
+['Wookiee','Tall, furred humanoid','A strong and loyal people from the forest world Kashyyyk.','Chewbacca'],
+['Twi’lek','Humanoid with head-tails','A diverse people native to Ryloth, with communities across the galaxy.','Hera Syndulla'],
+['Gungan','Amphibious','An aquatic people native to Naboo, with distinctive underwater cities.','Jar Jar Binks'],
+['Rodian','Green-skinned humanoid','A recognisable species with a range of cultures and occupations.','Greedo'],
+['Mon Calamari','Aquatic humanoid','An amphibious people known for their shipbuilding and Alliance contributions.','Admiral Ackbar'],
+['Zabrak','Horned humanoid','A resilient species with distinctive cranial horns and varied cultures.','Darth Maul'],
+['Togruta','Humanoid','A species with montrals and head-tails, originating from Shili.','Ahsoka Tano'],
+['Ewok','Small forest-dweller','A resourceful people native to the forest moon of Endor.','Wicket'],
+['Hutt','Large slug-like','A long-lived species associated with powerful crime families.','Jabba the Hutt'],
+['Geonosian','Insectoid','An insectoid species native to Geonosis, with hive-based society.','Poggle the Lesser'],
+['Mandalorian','Cultural identity','Mandalorian is a culture and creed, not a biological species.','Din Djarin, Bo-Katan Kryze'],
+['Nautolan','Aquatic humanoid','An amphibious species with head-tendrils and strong sensory abilities.','Kit Fisto'],
+['Duros','Blue-skinned humanoid','A spacefaring species with a long association with exploration and navigation.','Cad Bane']
+];
+const eras=[
+['Dawn of the Jedi','Ancient history','The distant origins of Jedi traditions and early Force-centred civilisations.'],
+['High Republic','Centuries before the films','A period of Republic expansion, optimism and Jedi prominence.'],
+['Fall of the Republic','Prequel era','Political crisis, the Clone Wars and the transformation of the Republic into the Empire.'],
+['Clone Wars','22–19 BBY','A galaxy-wide conflict between the Republic and Separatists.'],
+['Age of the Empire','19 BBY onward','Imperial rule, resistance movements and the gradual growth of organised rebellion.'],
+['Galactic Civil War','Rebellion era','The Rebel Alliance challenges Imperial control and helps restore the Republic.'],
+['New Republic','After Endor','The New Republic attempts to rebuild while Imperial remnants persist.'],
+['First Order / Resistance','Sequel era','The First Order rises and the Resistance fights to protect the galaxy.'],
+['New Jedi Order','After the sequel trilogy','A developing era beyond the events of The Rise of Skywalker.']
+];
+const missions=[
+['01','Desert Origins','Trace the stories of Tatooine, Jakku and the people shaped by desert worlds.',['Tatooine','Jakku','Anakin Skywalker','Luke Skywalker','Rey']],
+['02','Jedi Archives','Explore the worlds, teachers and traditions connected to the Jedi.',['Coruscant','Ahch-To','Ilum','Yoda','Obi-Wan Kenobi']],
+['03','Clone Wars','Follow the conflict through its key worlds and figures.',['Geonosis','Kamino','Naboo','Ahsoka Tano','Anakin Skywalker']],
+['04','The Rebellion','Visit the places that shaped the Rebel Alliance’s struggle.',['Alderaan','Hoth','Endor','Leia Organa','Cassian Andor']],
+['05','Unknown Regions','Investigate the distant worlds at the edge of known galactic charts.',['Ahch-To','Exegol','Ilum','Rey']],
+['06','Alien Civilisations','Meet some of the galaxy’s many peoples and homeworlds.',['Kashyyyk','Ryloth','Mon Cala','Wookiee','Twi’lek']]
+];
+const $=id=>document.getElementById(id);
+let selected='Coruscant',mode=2,zoom=1,panX=0,panY=0,rotation=0,drag=null,regionFilter='All Regions';
+const canvas=$('map'),ctx=canvas.getContext('2d');
+const regionFor=p=>p[1];
+const colorFor=r=>r==='Core Worlds'||r==='Colonies'?'#f4d17d':r==='Unknown Regions'?'#b8a0ff':'#75d7e8';
+function draw(){
+ const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=rect.width,h=rect.height,cx=w/2+panX,cy=h/2+panY;ctx.clearRect(0,0,w,h);
+ // starfield
+ let seed=48;for(let i=0;i<180;i++){seed=(seed*9301+49297)%233280;let x=(seed/233280)*w;seed=(seed*9301+49297)%233280;let y=(seed/233280)*h;ctx.fillStyle=`rgba(180,205,235,${.12+(i%5)*.07})`;ctx.fillRect(x,y,1+(i%11===0),1+(i%11===0));}
+ // broad galactic disc
+ ctx.save();ctx.translate(cx,cy);ctx.scale(zoom,zoom);ctx.rotate(-.16);
+ let grad=ctx.createRadialGradient(0,0,15,0,0,Math.min(w,h)*.48);grad.addColorStop(0,'rgba(74,105,150,.20)');grad.addColorStop(.55,'rgba(52,82,126,.12)');grad.addColorStop(1,'rgba(30,50,85,0)');
+ ctx.fillStyle=grad;ctx.beginPath();ctx.ellipse(0,0,w*.46,h*.34,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='rgba(116,155,205,.15)';ctx.lineWidth=1;for(let r=.18;r<.5;r+=.09){ctx.beginPath();ctx.ellipse(0,0,w*r,h*r*.72,0,0,Math.PI*2);ctx.stroke();}
+ // region labels
+ ctx.font='11px system-ui';ctx.fillStyle='rgba(170,194,224,.55)';ctx.textAlign='center';[['CORE WORLDS',0,0],['COLONIES',-.18,-.12],['INNER RIM',.12,-.17],['MID RIM',.22,.05],['OUTER RIM',.43,.02],['UNKNOWN REGIONS',.55,.24]].forEach(([t,x,y])=>ctx.fillText(t,x*w,y*h));
+ const points=[];
+ planets.forEach(p=>{let [x,y,z]=coords[p[0]],X=x*w*.78,Y=y*h*.68,Z=z*h*.8;
+ if(mode===3){let a=rotation;let xr=X*Math.cos(a)-Z*Math.sin(a),zr=X*Math.sin(a)+Z*Math.cos(a);X=xr;Z=zr;let perspective=1/(1+Z/(h*1.4));X*=perspective;Y*=perspective;}
+ const px=X,py=Y;points.push({p,x:px,y:py});});
+ points.forEach(({p,x,y})=>{if(regionFilter!=='All Regions'&&p[1]!==regionFilter)return;let c=colorFor(p[1]),r=p[0]===selected?7:4;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=p[0]===selected?18:7;ctx.fill();ctx.shadowBlur=0;if(p[0]===selected){ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.stroke();}ctx.font=p[0]===selected?'bold 12px system-ui':'10px system-ui';ctx.textAlign='left';ctx.fillStyle=p[0]===selected?'#fff':'rgba(220,232,248,.83)';ctx.fillText(p[0],x+9,y-7);});
+ ctx.restore();
+}
+function showPlanet(name){selected=name;let p=planets.find(x=>x[0]===name);if(!p)return;
+ $('planetDetail').innerHTML=`<div class="kicker">Selected world</div><h2>${p[0]}</h2><div class="region">${p[1]}</div><p>${p[3]}</p><div class="statgrid"><div class="stat"><small>Environment</small><b>${p[2]}</b></div><div class="stat"><small>Key connections</small><b>${p[5]}</b></div></div><p><b>Appearances</b><br>${p[4]}</p><button id="openProfile">Open full planet entry ↗</button>`;
+ $('openProfile').onclick=()=>{switchTab('planets');$('planetSearch').value=name;renderPlanets();};renderFeatured();draw();
+}
+function renderFeatured(){ $('featured').innerHTML=planets.slice(0,9).map(p=>`<button class="planetrow" data-world="${p[0]}"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>showPlanet(b.dataset.world));}
+function card(title,tag,desc,extra=''){return `<article class="entry"><div class="tag">${tag}</div><h3>${title}</h3><p>${desc}</p>${extra}</article>`;}
+function renderPlanets(){let q=$('planetSearch').value.toLowerCase(),r=$('planetRegion').value;let arr=planets.filter(p=>(!r||p[1]===r)&&p.join(' ').toLowerCase().includes(q));$('planetCards').innerHTML=arr.map(p=>card(p[0],p[1],p[3],`<p><b>Environment:</b> ${p[2]}<br><b>Appearances:</b> ${p[4]}</p><button data-go="${p[0]}">Locate on map</button>`)).join('')||'<div class="empty">No worlds match that search.</div>';document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showPlanet(b.dataset.go);switchTab('galaxy');});}
+function renderChars(){let q=$('charSearch').value.toLowerCase();$('charCards').innerHTML=chars.filter(c=>c.join(' ').toLowerCase().includes(q)).map(c=>card(c[0],c[1],c[2],`<p><b>Connected worlds:</b> ${c[3]}</p>`)).join('')||'<div class="empty">No characters match that search.</div>';}
+function renderSpecies(){let q=$('speciesSearch').value.toLowerCase();$('speciesCards').innerHTML=species.filter(c=>c.join(' ').toLowerCase().includes(q)).map(c=>card(c[0],c[1],c[2],`<p><b>Notable connection:</b> ${c[3]}</p>`)).join('')||'<div class="empty">No species match that search.</div>';}
+function renderTimeline(){$('timelineList').innerHTML=eras.map((e,i)=>`<article class="event"><small>ERA ${String(i+1).padStart(2,'0')} · ${e[1]}</small><h3>${e[0]}</h3><p>${e[2]}</p></article>`).join('');}
+function renderMissions(){$('missionCards').innerHTML=missions.map(m=>`<article class="entry mission"><div class="num">${m[0]}</div><div><div class="tag">Research mission</div><h3>${m[1]}</h3><p>${m[2]}</p><button data-mission="${m[0]}">Begin research trail</button></div></article>`).join('');document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{let m=missions.find(x=>x[0]===b.dataset.mission);switchTab('planets');$('planetSearch').value='';renderPlanets();$('planetCards').innerHTML=m[3].map(n=>{let p=planets.find(x=>x[0]===n),c=chars.find(x=>x[0]===n),s=species.find(x=>x[0]===n);return p?card(p[0],p[1],p[3],`<button data-go="${p[0]}">Locate on map</button>`):c?card(c[0],c[1],c[2]):card(s[0],s[1],s[2]);}).join('');document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{showPlanet(x.dataset.go);switchTab('galaxy');});});}
+function switchTab(tab){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='galaxy')draw();}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('mode2').onclick=()=>{mode=2;$('mode2').classList.add('active');$('mode3').classList.remove('active');$('maptitle').textContent='Galactic chart · 2D';draw();};
+$('mode3').onclick=()=>{mode=3;$('mode3').classList.add('active');$('mode2').classList.remove('active');$('maptitle').textContent='Depth projection · 3D view';draw();};
+$('reset').onclick=()=>{zoom=1;panX=panY=rotation=0;draw();};
+$('zoomin').onclick=()=>{zoom=Math.min(zoom*1.25,4);draw();};$('zoomout').onclick=()=>{zoom=Math.max(zoom/1.25,.55);draw();};
+$('region').onchange=e=>{regionFilter=e.target.value;draw();};
+$('planetSearch').oninput=renderPlanets;$('planetRegion').onchange=renderPlanets;$('charSearch').oninput=renderChars;$('speciesSearch').oninput=renderSpecies;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;panX=drag.px+dx;panY=drag.py+dy;if(mode===3)rotation+=dx*.002;draw();});
+canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){let rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;let x=e.clientX-rect.left-w/2-panX,y=e.clientY-rect.top-h/2-panY;let best=null,dist=1e9;planets.forEach(p=>{let [px,py,pz]=coords[p[0]],X=px*w*.78,Y=py*h*.68,Z=pz*h*.8;if(mode===3){let a=rotation,xr=X*Math.cos(a)-Z*Math.sin(a),zr=X*Math.sin(a)+Z*Math.cos(a);X=xr;Z=zr;let k=1/(1+Z/(h*1.4));X*=k;Y*=k;}let d=Math.hypot(x-X*zoom,y-Y*zoom);if(d<dist){dist=d;best=p[0];}});if(best&&dist<35)showPlanet(best);}drag=null;});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(4,zoom*(e.deltaY<0?1.12:.89)));draw();},{passive:false});
+let lastPinch=0;canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lastPinch)zoom=Math.max(.55,Math.min(4,zoom*d/lastPinch));lastPinch=d;draw();}},{passive:true});canvas.addEventListener('touchend',()=>lastPinch=0);
+window.addEventListener('resize',draw);
+renderFeatured();renderPlanets();renderChars();renderSpecies();renderTimeline();renderMissions();showPlanet('Coruscant');
+</script>
+</body></html>
